@@ -140,7 +140,7 @@ export default function PedidosPage() {
                         <div className="flex items-center justify-between">
                           <div className="flex-1">
                             <p className="font-medium text-sm">{item.name}</p>
-                            <p className="text-xs text-muted-foreground">${item.price.toFixed(2)}</p>
+                            <p className="text-xs text-muted-foreground">${(Number(item.price) || 0).toFixed(2)}</p>
                           </div>
                           <Button
                             type="button"
@@ -189,7 +189,7 @@ export default function PedidosPage() {
                                     <Plus className="h-3 w-3" />
                                   </Button>
                                   <span className="ml-4 font-bold text-primary w-20 text-right">
-                                    ${(menuItem.price * selected.cantidad).toFixed(2)}
+                                    ${((Number(menuItem.price) || 0) * selected.cantidad).toFixed(2)}
                                   </span>
                                   <Button
                                     type="button"
@@ -242,7 +242,7 @@ export default function PedidosPage() {
                       <Badge variant={getStatusVariant(pedido.status)}>
                         {getStatusLabel(pedido.status)}
                       </Badge>
-                      <p className="text-2xl font-bold text-primary">${pedido.total.toFixed(2)}</p>
+                      <p className="text-2xl font-bold text-primary">${(Number(pedido.total) || 0).toFixed(2)}</p>
                     </div>
                   </div>
                 </CardHeader>
@@ -254,7 +254,7 @@ export default function PedidosPage() {
                       {pedido.items.map((item, idx) => (
                         <li key={idx} className="text-sm text-muted-foreground flex justify-between">
                           <span>{item.cantidad}x Item #{item.menuItemId}</span>
-                          <span>${item.precio.toFixed(2)}</span>
+                          <span>${(Number(item.precio) || 0).toFixed(2)}</span>
                         </li>
                       ))}
                     </ul>

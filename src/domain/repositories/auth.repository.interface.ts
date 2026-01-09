@@ -1,4 +1,4 @@
-import { User } from '../entities/user.entity';
+import type { User } from '../entities/user.entity';
 
 export interface LoginCredentials {
   email: string;
@@ -22,6 +22,7 @@ export interface LoginResponse {
 export interface IAuthRepository {
   login(credentials: LoginCredentials): Promise<LoginResponse>;
   register(data: RegisterData): Promise<{ message: string }>;
+  getUsers(): Promise<User[]>;
   logout(): void;
   getToken(): string | null;
   setToken(token: string | null): void;

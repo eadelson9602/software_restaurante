@@ -16,7 +16,7 @@ import { Plus, UserPlus, AlertCircle } from 'lucide-react';
 
 export default function UsuariosPage() {
   const navigate = useNavigate();
-  const { isAuthenticated, register, isLoading: authLoading, error: authError, clearError } = useAuthStore();
+  const { isAuthenticated, register, getUsers, users, isLoading: authLoading, error: authError, clearError } = useAuthStore();
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -25,17 +25,19 @@ export default function UsuariosPage() {
     role: UserRole.CLIENTE,
     phone: '',
   });
-  const [usuarios, setUsuarios] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login');
+      return;
     }
-    // TODO: Implementar obtención de usuarios cuando el backend tenga el endpoint
-    // Por ahora, la lista estará vacía hasta que se implemente el endpoint GET /users
-  }, [isAuthenticated, navigate]);
+    // Cargar usuarios al montar el componente
+    getUsers().catch(() => {
+      // Error ya está manejado en el store
+    });
+  }, [isAuthenticated, navigate, getUsers]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,7 +60,8 @@ export default function UsuariosPage() {
         role: UserRole.CLIENTE,
         phone: '',
       });
-      // TODO: Recargar lista de usuarios cuando se implemente el endpoint
+      // Recargar lista de usuarios después de crear uno nuevo
+      await getUsers();
     } catch (err) {
       setError('Error al crear usuario. Verifica los datos e intenta nuevamente.');
     } finally {
@@ -188,9 +191,9 @@ export default function UsuariosPage() {
           </Card>
         )}
 
-        {isLoading && usuarios.length === 0 ? (
+        {authLoading && users.length === 0 ? (
           <LoadingSpinner />
-        ) : usuarios.length > 0 ? (
+        ) : users.length > 0 ? (
           <Card>
             <CardHeader>
               <CardTitle>Lista de Usuarios</CardTitle>
@@ -211,7 +214,7 @@ export default function UsuariosPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {usuarios.map((usuario) => (
+                  {users.map((usuario) => (
                     <TableRow key={usuario.id}>
                       <TableCell>{usuario.id}</TableCell>
                       <TableCell className="font-medium">{usuario.name}</TableCell>
@@ -238,13 +241,10 @@ export default function UsuariosPage() {
                 <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground" />
                 <div>
                   <p className="text-muted-foreground mb-2">
-                    No hay usuarios registrados o el endpoint para listar usuarios no está disponible.
+                    No hay usuarios registrados en el sistema.
                   </p>
                   <p className="text-sm text-muted-foreground">
                     Puedes crear nuevos usuarios usando el botón "Nuevo Usuario" arriba.
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-2">
-                    Nota: Para ver la lista completa de usuarios, el backend debe implementar el endpoint GET /users
                   </p>
                 </div>
               </div>

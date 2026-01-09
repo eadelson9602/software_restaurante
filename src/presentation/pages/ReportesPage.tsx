@@ -102,7 +102,7 @@ export default function ReportesPage() {
               <CardContent className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Total:</span>
-                  <span className="text-2xl font-bold text-primary">${reporte.ventas.total.toFixed(2)}</span>
+                  <span className="text-2xl font-bold text-primary">${(Number(reporte.ventas.total) || 0).toFixed(2)}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-sm">
@@ -111,7 +111,7 @@ export default function ReportesPage() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Promedio:</span>
-                  <span className="font-semibold">${reporte.ventas.promedio.toFixed(2)}</span>
+                  <span className="font-semibold">${(Number(reporte.ventas.promedio) || 0).toFixed(2)}</span>
                 </div>
               </CardContent>
             </Card>

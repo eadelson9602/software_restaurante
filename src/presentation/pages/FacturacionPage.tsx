@@ -134,7 +134,7 @@ export default function FacturacionPage() {
                     <SelectContent>
                       {pedidos.map((pedido) => (
                         <SelectItem key={pedido.id} value={pedido.id.toString()}>
-                          Pedido #{pedido.id} - ${pedido.total.toFixed(2)}
+                          Pedido #{pedido.id} - ${(Number(pedido.total) || 0).toFixed(2)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -202,22 +202,22 @@ export default function FacturacionPage() {
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Subtotal:</span>
-                      <span className="font-medium">${factura.subtotal.toFixed(2)}</span>
+                      <span className="font-medium">${(Number(factura.subtotal) || 0).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Impuesto:</span>
-                      <span className="font-medium">${factura.impuesto.toFixed(2)}</span>
+                      <span className="font-medium">${(Number(factura.impuesto) || 0).toFixed(2)}</span>
                     </div>
                     {factura.descuento && (
                       <div className="flex justify-between text-sm text-destructive">
                         <span>Descuento:</span>
-                        <span>-${factura.descuento.toFixed(2)}</span>
+                        <span>-${(Number(factura.descuento) || 0).toFixed(2)}</span>
                       </div>
                     )}
                     <Separator />
                     <div className="flex justify-between items-center pt-2">
                       <span className="text-lg font-semibold">Total:</span>
-                      <span className="text-2xl font-bold text-primary">${factura.total.toFixed(2)}</span>
+                      <span className="text-2xl font-bold text-primary">${(Number(factura.total) || 0).toFixed(2)}</span>
                     </div>
                     {factura.metodoPago && (
                       <div className="flex items-center gap-2 pt-2 text-sm text-muted-foreground">

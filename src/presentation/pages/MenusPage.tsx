@@ -214,7 +214,7 @@ export default function MenusPage() {
                         </p>
                       )}
                     </div>
-                    <p className="text-2xl font-bold text-primary">${item.price.toFixed(2)}</p>
+                    <p className="text-2xl font-bold text-primary">${(Number(item.price) || 0).toFixed(2)}</p>
                   </div>
                 </CardContent>
               </Card>

@@ -7,6 +7,23 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Agregado
+- **Funcionalidad de Lista de Usuarios**:
+  - GetUsersUseCase: Caso de uso para obtener usuarios del backend
+  - Método getUsers() en repositorio, servicio y store
+  - UsuariosPage actualizado para cargar y mostrar usuarios automáticamente
+  - Recarga automática de lista después de crear nuevo usuario
+
+### Corregido
+- **Errores de tipo con toFixed()**: 
+  - Conversión de valores numéricos a Number antes de usar toFixed()
+  - Correcciones en MenusPage, PedidosPage, FacturacionPage y ReportesPage
+  - Normalización de datos numéricos en repositorios (MenuRepository, PedidoRepository, FacturaRepository, ReporteRepository)
+  - Los valores que vienen como string desde la API ahora se convierten correctamente a número
+
+- **Inicialización de GetUsersUseCase**: 
+  - Corregido error donde getUsersUseCase no estaba inicializado en AuthService
+
 ## [1.0.0] - 2024-12-XX
 
 ### 🎨 UI/UX y Estilos

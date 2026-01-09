@@ -1,4 +1,5 @@
 import { IAuthRepository, LoginCredentials, RegisterData, LoginResponse } from '../../domain/repositories/auth.repository.interface';
+import type { User } from '../../domain/entities/user.entity';
 import { httpClient } from '../http/http-client';
 
 export class AuthRepository implements IAuthRepository {
@@ -10,6 +11,10 @@ export class AuthRepository implements IAuthRepository {
 
   async register(data: RegisterData): Promise<{ message: string }> {
     return httpClient.post<{ message: string }>('/auth/register', data);
+  }
+
+  async getUsers(): Promise<User[]> {
+    return httpClient.get<User[]>('/auth/users');
   }
 
   logout(): void {

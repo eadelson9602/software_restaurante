@@ -11,7 +11,13 @@ export class MenuRepository implements IMenuRepository {
     const queryString = params.toString();
     const endpoint = queryString ? `/menus?${queryString}` : '/menus';
     
-    return httpClient.get<MenuItem[]>(endpoint);
+    const items = await httpClient.get<MenuItem[]>(endpoint);
+    // Normalizar precios a números (pueden venir como strings desde la API)
+    return items.map(item => ({
+      ...item,
+      price: typeof item.price === 'string' ? parseFloat(item.price) : Number(item.price) || 0,
+      preparationTime: item.preparationTime ? (typeof item.preparationTime === 'string' ? parseInt(item.preparationTime) : Number(item.preparationTime)) : undefined,
+    }));
   }
 
   async createMenuItem(item: Omit<MenuItem, 'id' | 'createdAt' | 'updatedAt'>): Promise<MenuItem> {
